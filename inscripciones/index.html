@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Summer Camp 2027 · Expressive English Academy</title>
+<style>
+:root{
+  --cream:#fbf4e3; --yellow:#f9d54a; --yellow-soft:#fff3bf; --navy:#143558; --teal:#0e6b6f; --teal-dark:#0b5559;
+  --teal-soft:#d9eeec; --pink:#fbd6de; --pink-text:#a3173f; --grey:#6b7280; --line:#e6dfcc; --ok:#1f7a45; --warn:#b45309; --bad:#a3173f;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+a{color:var(--teal);font-weight:700}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--navy);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.4}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:18px 14px 60px}
+.grid{display:grid;grid-template-columns:minmax(0,450px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card{background:#fff;border-radius:22px;padding:20px;box-shadow:0 6px 22px rgba(20,53,88,.08)}
+.card h2{margin:0 0 12px;font-size:20px;font-weight:800;color:var(--navy)}
+.hdr{background:var(--yellow);border-radius:24px;padding:18px 20px 20px;margin-bottom:18px;box-shadow:0 6px 22px rgba(20,53,88,.10)}
+.icons{display:flex;gap:8px;margin-bottom:10px}
+.ico{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#fff;box-shadow:0 2px 6px rgba(20,53,88,.15)}
+.ico svg{width:20px;height:20px}
+.hdr .eyebrow{font-size:11px;letter-spacing:.18em;font-weight:800;color:var(--teal);text-transform:uppercase}
+.hdr h1{margin:2px 0 4px;font-size:36px;line-height:1.1;font-weight:900;color:var(--navy)}
+.hdr p{margin:0;font-size:15px}
+label{display:block;font-weight:700;font-size:13px;margin:12px 0 4px}
+input[type=text],input[type=tel],input[type=number],input[type=date],select,textarea{width:100%;padding:11px 12px;border:1.5px solid #d8d2c0;border-radius:12px;background:#fffdf8;min-height:44px}
+input:focus,select:focus,button:focus-visible,textarea:focus{outline:3px solid rgba(14,107,111,.35);outline-offset:1px;border-color:var(--teal)}
+.row2{display:grid;grid-template-columns:110px 1fr;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer;background:var(--teal);color:#fff;min-height:44px}
+.btn:hover{background:var(--teal-dark)}
+.btn.block{width:100%;margin-top:16px}
+.btn.alt{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+.btn.alt:hover{background:var(--teal-soft)}
+.btn.small{padding:6px 10px;min-height:34px;font-size:13px;border-radius:10px}
+.btn.pink{background:var(--pink);color:var(--pink-text)}
+.btn.pink:hover{background:#f6c2cd}
+.btn.teal-soft{background:var(--teal);color:#fff}
+.status{min-height:20px;margin:10px 0 0;font-weight:700;color:var(--teal);font-size:14px}
+.status.err{color:var(--bad)}
+.hint{font-size:12.5px;color:var(--grey);margin:4px 0 0}
+.empty-hint{background:var(--yellow-soft);border:1.5px dashed #e0b100;border-radius:14px;padding:12px 14px;margin:4px 0 0;font-size:14px;font-weight:600}
+.note{font-size:13px;color:var(--grey);margin:-6px 0 12px}
+ul.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.pill{background:var(--teal-soft);border-radius:16px;padding:9px 10px 9px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.pill.sel{outline:2.5px solid var(--teal)}
+.pill.anulada{background:#ececec;color:var(--grey)}
+.pill-main{flex:1 1 180px;text-align:left;background:none;border:0;padding:4px 0;cursor:pointer;font-weight:700;color:inherit;min-width:0;overflow-wrap:anywhere}
+.pill-main small{display:block;font-weight:600;font-size:12px;opacity:.85;margin-top:1px}
+.pill-actions{display:flex;flex-wrap:wrap;gap:6px}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:800;background:#e5e7eb;color:#374151;white-space:nowrap}
+.badge.Pendiente{background:#fde7e7;color:#9b1c1c}
+.badge.Parcial{background:#fff0c2;color:#7a5200}
+.badge.Pagado{background:#d1f1de;color:#14693a}
+.badge.Favor{background:#dbe8ff;color:#1d4ba3}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--teal-soft);border-radius:16px;padding:12px 8px;text-align:center}
+.stat.total{background:var(--navy);color:#fff}
+.stat b{display:block;font-size:30px;line-height:1.1}
+.stat span{font-size:12px;font-weight:700}
+.sub{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.sub div{background:#faf6ea;border-radius:12px;padding:8px 10px;font-size:13px;font-weight:700}
+.sub b{float:right}
+.sub .warn{background:#fff0c2}
+.sumlabel{margin:12px 0 8px;font-size:14px;font-weight:800;color:var(--teal);text-transform:uppercase;letter-spacing:.08em}
+.stat.grp{background:#e7f0fb}
+.eq{font-size:12.5px;color:var(--grey);margin-top:8px}
+/* sheet */
+.sheet{padding:0;overflow:hidden}
+.banner{background:linear-gradient(115deg,#143558 0%,#143558 22%,#0e6b6f 100%);padding:18px 20px 22px;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.banner-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.banner img.logo{height:84px;width:auto;mix-blend-mode:lighten;display:block}
+.banner .icons{margin:0}
+.banner h2{color:#fff;font-size:30px;line-height:1.1;margin:14px 0 4px;font-weight:900}
+.banner .dates{color:var(--yellow);font-weight:900;font-size:20px}
+.sheet-body{padding:20px}
+.sheet-body p.hi{font-size:17px;margin:0 0 14px}
+.yellow-box{background:var(--yellow-soft);border:2px solid var(--yellow);border-radius:16px;padding:12px 14px;margin-bottom:14px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.yellow-box b{display:block;font-size:17px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.kv span:first-child{color:#475a70}
+.kv b{text-align:right}
+.detail h3{margin:16px 0 6px;font-size:16px}
+.kv.hl{background:var(--teal-soft);border-radius:12px;padding:9px 12px;border:0;margin-top:6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.kv.hl.favor{background:#dbe8ff}
+.closing{margin-top:18px;text-align:center}
+.closing .big{font-weight:800;font-size:16px}
+.closing .small{color:#475a70;margin-top:6px;font-size:14px}
+.closing .brand{margin-top:8px;font-weight:800;color:var(--teal)}
+.anul-flag{background:#ececec;color:var(--grey);font-weight:800;border-radius:10px;padding:6px 10px;margin-bottom:10px;text-align:center}
+/* payments */
+.paybox{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+.paybox div{background:#faf6ea;border-radius:12px;padding:8px 10px;font-size:13px}
+.paybox b{display:block;font-size:18px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+@media (max-width:560px){.formgrid{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#475a70}
+td.num,th.num{text-align:right;white-space:nowrap}
+tr.void td{color:var(--grey);text-decoration:line-through}
+tr.void td.keep{text-decoration:none}
+tr.total td{font-weight:900;border-top:2px solid var(--navy);border-bottom:0}
+.tablewrap{overflow-x:auto}
+.void-tag{display:inline-block;font-size:11px;font-weight:800;background:#fde7e7;color:#9b1c1c;border-radius:6px;padding:1px 6px;text-decoration:none}
+.fin{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.fin div{background:#faf6ea;border-radius:12px;padding:10px;font-size:13px;font-weight:700}
+.fin b{display:block;font-size:20px}
+.snap{font-size:13px;margin-top:10px}
+.snap li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--line)}
+.banner-msg{background:#fff0c2;border:1.5px solid #e0b100;border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:14px;font-weight:600}
+/* modals */
+.backdrop{position:fixed;inset:0;background:rgba(20,53,88,.55);display:none;align-items:flex-start;justify-content:center;padding:20px 12px;overflow:auto;z-index:50}
+.backdrop.open{display:flex}
+.dlg{background:#fff;border-radius:20px;padding:20px;max-width:480px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.35);margin:auto}
+.dlg h3{margin:0 0 8px}
+.dlg .body{font-size:14.5px}
+.dlg .body ul{padding-left:18px;margin:6px 0}
+.dlg .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap}
+.radio{display:flex;gap:8px;align-items:flex-start;margin:8px 0;font-weight:600}
+.radio input{margin-top:4px}
+#receiptModal .rc-wrap{max-width:640px;width:100%;margin:auto}
+.rc-toolbar{display:flex;gap:8px;justify-content:flex-end;margin-bottom:10px;flex-wrap:wrap}
+.receipt{background:#fff;border-radius:14px;overflow:hidden;position:relative;color:var(--navy)}
+.rc-head{background:var(--navy);color:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rc-head img{height:64px;width:auto;display:block}
+.rc-head .rn{text-align:right}
+.rc-head .rn small{display:block;color:var(--yellow);font-weight:800;letter-spacing:.12em;font-size:11px}
+.rc-head .rn b{font-size:19px}
+.rc-body{padding:18px}
+.rc-title{font-size:22px;font-weight:900;margin:0 0 10px}
+.rc-amount{background:var(--yellow-soft);border:2px solid var(--yellow);border-radius:14px;padding:12px 14px;margin:12px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rc-amount b{font-size:30px}
+.rc-amount span{font-weight:800}
+.rc-foot{border-top:2px solid var(--teal);padding:12px 18px;text-align:center;font-size:13px;color:#475a70}
+.rc-foot b{color:var(--teal)}
+.rc-sign{margin:34px 0 4px;display:flex;gap:30px}
+.rc-sign div{flex:1;border-top:1.5px solid var(--navy);padding-top:4px;font-size:12px;text-align:center}
+.stamp{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%) rotate(-18deg);font-size:64px;font-weight:900;color:rgba(163,23,63,.25);border:6px solid rgba(163,23,63,.25);padding:4px 24px;border-radius:14px;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;z-index:80;display:none;max-width:90vw}
+.sr{position:absolute;left:-9999px}
+@page{margin:12mm}
+@media print{
+  html,body{background:#fff!important}
+  .wrap{padding:0;max-width:none}
+  .card{box-shadow:none}
+  body:not([data-print=receipt]) .hdr,
+  body:not([data-print=receipt]) .col-left,
+  body:not([data-print=receipt]) #payArea,
+  body:not([data-print=receipt]) #finCard,
+  body:not([data-print=receipt]) .noprint,
+  .backdrop:not(#receiptModal),.toast,.banner-msg{display:none!important}
+  body:not([data-print=receipt]) .grid{display:block}
+  body:not([data-print=receipt]) #receiptModal{display:none!important}
+  body[data-print=receipt] #app{display:none!important}
+  body[data-print=receipt] #receiptModal{display:block!important;position:static;background:none;padding:0;overflow:visible}
+  body[data-print=receipt] .rc-toolbar{display:none!important}
+  body[data-print=receipt] .rc-wrap{max-width:none}
+  .receipt{border-radius:0;border:1px solid #cfd6df}
+  .sheet{border-radius:0}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#f5b400"/><g stroke="#f5b400" stroke-width="2" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></g></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L16.6 4a2 2 0 012.8 0l.6.6a2 2 0 010 2.8L8.6 18.8z" fill="#0e6b6f"/><path d="M14.8 5.8l3.4 3.4" stroke="#fff" stroke-width="1.6"/><path d="M4 20l1.2-4.6 3.4 3.4z" fill="#f9d54a"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16a2 2 0 012 2v8a2 2 0 01-2 2h-8l-5 4v-4H4a2 2 0 01-2-2V7a2 2 0 012-2z" fill="#e0527a"/><circle cx="8" cy="11" r="1.4" fill="#fff"/><circle cx="12" cy="11" r="1.4" fill="#fff"/><circle cx="16" cy="11" r="1.4" fill="#fff"/></symbol>
+</svg>
+
+<div class="wrap" id="app">
+  <div id="globalMsg"></div>
+  <header class="hdr">
+    <div class="icons" aria-hidden="true">
+      <span class="ico"><svg><use href="#i-sun"/></svg></span>
+      <span class="ico"><svg><use href="#i-pencil"/></svg></span>
+      <span class="ico"><svg><use href="#i-chat"/></svg></span>
+    </div>
+    <div class="eyebrow">Expressive English Academy</div>
+    <h1>Summer Camp 2027</h1>
+    <p>Registro de prematrícula · La Concepción, Masaya</p>
+  </header>
+
+  <div class="grid">
+    <!-- LEFT -->
+    <div class="col col-left">
+      <section class="card" id="formCard">
+        <h2 id="formTitle">Registrar estudiante</h2>
+        <form id="stuForm" autocomplete="off" novalidate>
+          <label for="f-nombre">Nombre completo</label>
+          <input type="text" id="f-nombre" placeholder="Nombre y apellido" maxlength="120">
+          <div class="row2">
+            <div>
+              <label for="f-edad">Edad</label>
+              <input type="number" id="f-edad" inputmode="numeric" min="0" max="99" step="1" placeholder="Ej. 9">
+            </div>
+            <div>
+              <label for="f-grupo">Grupo</label>
+              <select id="f-grupo">
+                <option value="">Seleccioná el grupo</option>
+                <option value="Niños">Niños · 8:00 a 10:00 a. m.</option>
+                <option value="Adolescentes">Adolescentes · 10:00 a. m. a 12:00 m.</option>
+              </select>
+            </div>
+          </div>
+          <div class="hint" id="grupoHint">Al escribir la edad se sugiere el grupo (8–10 Niños, 11–16 Adolescentes); podés cambiarlo.</div>
+          <label for="f-tutor">Nombre del tutor responsable</label>
+          <input type="text" id="f-tutor" maxlength="120">
+          <label for="f-tel">Número de teléfono</label>
+          <input type="tel" id="f-tel" placeholder="Ej. 8888 8888" maxlength="40">
+          <button class="btn block" type="submit" id="f-submit">Guardar y preparar hoja</button>
+          <button class="btn alt block" type="button" id="f-cancel" hidden>Cancelar edición</button>
+          <p class="status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="card" id="listCard">
+        <h2 id="listTitle">Estudiantes registrados (0)</h2>
+        <p class="note">Los registros se guardan en este navegador</p>
+        <ul class="list" id="stuList"></ul>
+        <p class="empty-hint" id="emptyHint" hidden>Todavía no hay estudiantes registrados. Tocá <b>&laquo;Importar CSV&raquo;</b> para cargar tus estudiantes, o registrá uno en el formulario.</p>
+        <div class="tools">
+          <button class="btn" type="button" id="b-csv">Descargar registro CSV</button>
+        </div>
+      </section>
+
+      <section class="card" id="summaryCard">
+        <h2>Resumen de estudiantes</h2>
+        <h3 class="sumlabel">Por edad</h3>
+        <div class="stats">
+          <div class="stat"><b id="sum-ninos">0</b><span>Niños<br>8 a 10 años</span></div>
+          <div class="stat"><b id="sum-adol">0</b><span>Adolescentes<br>11 a 16 años</span></div>
+          <div class="stat total"><b id="sum-total">0</b><span>Total general<br>inscritos activos</span></div>
+        </div>
+        <div class="sub">
+          <div class="warn">Sin edad registrada <b id="sum-sinedad">0</b></div>
+          <div class="warn">Fuera de rango (no 8–16) <b id="sum-fuera">0</b></div>
+        </div>
+        <h3 class="sumlabel">Por grupo</h3>
+        <div class="stats">
+          <div class="stat grp"><b id="sum-gn">0</b><span>Grupo Niños<br>8:00–10:00</span></div>
+          <div class="stat grp"><b id="sum-ga">0</b><span>Grupo Adolescentes<br>10:00–12:00</span></div>
+          <div class="stat total"><b id="sum-gtotal">0</b><span>Total<br>inscritos activos</span></div>
+        </div>
+        <div class="sub" style="grid-template-columns:1fr"><div>Inscripciones anuladas (no se cuentan) <b id="sum-anuladas">0</b></div></div>
+        <p class="eq" id="sumEq"></p>
+      </section>
+
+      <section class="card" id="backupCard">
+        <h2>Respaldo y datos</h2>
+        <p class="note" style="margin-top:-4px">Los datos viven solo en este navegador y en este dispositivo. Descargá un respaldo con frecuencia y guardalo en otro lugar (Drive, correo).</p>
+        <div class="tools" style="margin-top:0">
+          <button class="btn" type="button" id="b-json">Descargar respaldo completo (JSON)</button>
+          <button class="btn alt" type="button" id="b-restore">Restaurar respaldo</button>
+          <button class="btn alt" type="button" id="b-import">Importar CSV</button>
+          <button class="btn alt" type="button" id="b-paycsv">Descargar pagos (CSV)</button>
+        </div>
+        <input type="file" id="fileRestore" accept=".json,application/json" hidden>
+        <input type="file" id="fileImport" accept=".csv,text/csv,text/plain" hidden>
+        <p class="hint" id="lastBackup"></p>
+        <div class="snap"><b>Copias automáticas (antes de restaurar, importar o migrar)</b><ul class="list" id="snapList"></ul></div>
+      </section>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="col col-right">
+      <section class="card sheet" id="sheetCard" aria-label="Hoja de bienvenida"></section>
+      <button class="btn noprint" type="button" id="b-print" style="align-self:flex-start">Imprimir hoja / Guardar PDF</button>
+
+      <section class="card" id="payArea">
+        <h2>Pagos</h2>
+        <label for="p-student" style="margin-top:0">Estudiante</label>
+        <select id="p-student"></select>
+        <div class="paybox" id="payBox"></div>
+        <form id="payForm" autocomplete="off" novalidate>
+          <div class="formgrid">
+            <div><label for="p-fecha">Fecha del pago</label><input type="date" id="p-fecha"></div>
+            <div><label for="p-monto">Monto recibido (C$)</label><input type="text" id="p-monto" inputmode="decimal" placeholder="Ej. 300"></div>
+          </div>
+          <label for="p-concepto">Concepto</label>
+          <input type="text" id="p-concepto" list="conceptos" placeholder="Ej. Primer abono" maxlength="80">
+          <datalist id="conceptos"><option value="Prematrícula"><option value="Primer abono"><option value="Segundo abono"><option value="Pago final"><option value="Pago completo"><option value="Abono"></datalist>
+          <label for="p-obs">Observación (opcional)</label>
+          <input type="text" id="p-obs" maxlength="200">
+          <button class="btn block" type="submit" id="p-submit">Registrar pago</button>
+          <p class="status" id="payStatus" role="status" aria-live="polite"></p>
+        </form>
+        <h2 style="margin-top:18px;font-size:17px" id="histTitle">Historial de pagos</h2>
+        <div class="tablewrap" id="payHist"></div>
+      </section>
+
+      <section class="card" id="finCard">
+        <h2>Resumen financiero</h2>
+        <div class="fin" id="finBox"></div>
+        <p class="hint" id="finNote"></p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- generic dialog -->
+<div class="backdrop" id="dlgBack" role="presentation"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgTitle" id="dlg">
+  <h3 id="dlgTitle"></h3><div class="body" id="dlgBody"></div>
+  <div class="actions"><button class="btn alt" type="button" id="dlgCancel">Cancelar</button><button class="btn" type="button" id="dlgOk">Aceptar</button></div>
+</div></div>
+
+<!-- receipt -->
+<div class="backdrop" id="receiptModal" role="presentation"><div class="rc-wrap">
+  <div class="rc-toolbar"><button class="btn" type="button" id="rc-print">Imprimir recibo / Guardar PDF</button><button class="btn alt" type="button" id="rc-close">Cerrar</button></div>
+  <div class="receipt" id="receiptBody"></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+'use strict';
+/* =====================  CONFIGURACIÓN  ===================== */
+const PRECIO_POR_ESTUDIANTE = 550;      // C$ por estudiante (constante única del precio del curso)
+const EDAD_NINOS = [8, 10];             // Niños: 8 a 10 años
+const EDAD_ADOLESCENTES = [11, 16];     // Adolescentes: 11 a 16 años
+const KEY = 'eea_sc2027_v2';            // clave principal (versionada)
+const SNAP_KEY = 'eea_sc2027_v2_snapshots';
+const META_KEY = 'eea_sc2027_v2_meta';
+const CORRUPT_KEY_PREFIX = 'eea_sc2027_v2_corrupt_';
+const LEGACY_KEYS = ['eea_sc2027_v1','eea_sc2027'];
+const APP_ID = 'eea-summer-camp-2027';
+const DATA_VERSION = 2;
+const MAX_SNAPSHOTS = 8;
+const RECEIPT_PREFIX = 'EEA-SC27-';
+const GRUPOS = { 'Niños': '8:00 a 10:00 a. m.', 'Adolescentes': '10:00 a. m. a 12:00 m.' };
+const LOGO = 'data:image/jpeg;base64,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';
+const SEED_CSV = ``;
+/* ========================================================== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = (n, l = 2) => String(n).padStart(l, '0');
+const nowISO = () => new Date().toISOString();
+const todayISO = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); };
+const fmtDate = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : (s || ''); };
+const fmtDateTime = s => { const d = new Date(s); return isNaN(d) ? '' : `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+const stamp = () => { const d = new Date(); return d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()); };
+const clean = s => String(s ?? '').replace(/\s+/g, ' ').trim();
+function norm(s){ return String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(); }
+const studentKey = s => norm(s.nombre) + '|' + norm(s.tutor);
+function fnv(str){ let h = 0x811c9dc5; for (let i = 0; i < str.length; i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8,'0'); }
+const newId = p => p + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const cents = n => Math.round(Number(n) * 100);
+function money(c){ // c en centavos
+  const neg = c < 0; c = Math.abs(c); const ent = Math.floor(c / 100), dec = c % 100;
+  let s = String(ent).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  if (dec) s += '.' + pad(dec);
+  return (neg ? '-' : '') + 'C$' + s;
+}
+const grupoLabel = g => GRUPOS[g] ? `${g} · ${GRUPOS[g]}` : 'Grupo por asignar';
+function categoria(edad){
+  if (edad === null || edad === undefined || edad === '') return 'Sin edad';
+  if (edad >= EDAD_NINOS[0] && edad <= EDAD_NINOS[1]) return 'Niños';
+  if (edad >= EDAD_ADOLESCENTES[0] && edad <= EDAD_ADOLESCENTES[1]) return 'Adolescentes';
+  return 'Fuera de rango';
+}
+function download(name, text, type){
+  const blob = new Blob([text], {type}); const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+}
+let toastT; function toast(msg){ const t = $('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(() => t.style.display = 'none', 3500); }
+
+/* ---------- CSV ---------- */
+function parseCSV(text){
+  text = String(text).replace(/^\uFEFF/, '');
+  const first = text.split(/\r?\n/)[0] || '';
+  const stripQ = first.replace(/"[^"]*"/g, '');
+  const delim = (stripQ.includes(';') && !stripQ.includes(',')) ? ';' : ',';
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++){
+    const c = text[i];
+    if (q){ if (c === '"'){ if (text[i+1] === '"'){ cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"') q = true;
+    else if (c === delim){ row.push(cur); cur = ''; }
+    else if (c === '\n' || c === '\r'){ if (c === '\r' && text[i+1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; }
+    else cur += c;
+  }
+  if (cur !== '' || row.length){ row.push(cur); rows.push(row); }
+  return rows.filter(r => r.some(x => clean(x) !== ''));
+}
+function csvCell(v){
+  let s = String(v ?? '');
+  if (/^[=+\-@]/.test(s)) s = "'" + s;           // evita fórmulas al abrir en Excel/Sheets (igual que el registro original)
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+const toCSV = rows => '\uFEFF' + rows.map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
+function parseEdad(v){ v = clean(v); if (v === '') return null; if (/^\d{1,2}$/.test(v)) return parseInt(v, 10); return NaN; }
+function grupoFromText(t){ t = norm(t); if (t.startsWith('adolesc')) return 'Adolescentes'; if (t.startsWith('nino')) return 'Niños'; return ''; }
+function studentsFromRows(rows){
+  if (!rows.length) return {list: [], error: 'El archivo está vacío.'};
+  const head = rows[0].map(norm);
+  const find = fn => head.findIndex(fn);
+  const iN = find(h => h === 'estudiante' || h === 'nombre' || h === 'nombre completo');
+  const iE = find(h => h === 'edad');
+  const iG = find(h => h.startsWith('grupo'));
+  const iT = find(h => h.includes('tutor'));
+  const iP = find(h => h.startsWith('telefono') || h === 'tel' || h.startsWith('numero de telefono'));
+  if (iN < 0) return {list: [], error: 'No se encontró la columna "Estudiante" (o "Nombre") en la primera fila.'};
+  const list = [];
+  for (const r of rows.slice(1)){
+    const nombre = clean(r[iN]); if (!nombre) continue;
+    const e = iE >= 0 ? parseEdad(r[iE]) : null;
+    list.push({
+      nombre, edad: Number.isNaN(e) ? null : e,
+      grupo: iG >= 0 ? grupoFromText(r[iG]) : '',
+      tutor: iT >= 0 ? clean(r[iT]) : '',
+      telefono: iP >= 0 ? clean(r[iP]).replace(/^'+/, '') : ''
+    });
+  }
+  return {list};
+}
+
+/* ---------- Estado y almacenamiento ---------- */
+let state = emptyState();
+let storageOK = true;
+let startupMsgs = [];
+function emptyState(){ return {app: APP_ID, version: DATA_VERSION, receiptSeq: 0, students: [], payments: []}; }
+function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ storageOK = false; return null; } }
+function lsSet(k, v){ try { localStorage.setItem(k, v); return true; } catch(e){ return false; } }
+function save(){
+  if (!lsSet(KEY, JSON.stringify(state))){ storageOK = false; showGlobal(); toast('⚠ No se pudo guardar en este navegador. Descargá un respaldo ahora.'); return false; }
+  return true;
+}
+function snapshot(reason){
+  let list = []; try { list = JSON.parse(lsGet(SNAP_KEY) || '[]'); } catch(e){ list = []; }
+  list.push({at: nowISO(), reason, students: state.students.length, payments: state.payments.length, data: JSON.parse(JSON.stringify(state))});
+  while (list.length > MAX_SNAPSHOTS) list.shift();
+  while (list.length && !lsSet(SNAP_KEY, JSON.stringify(list))) { if (list.length === 1) { startupMsgs.push('No se pudo guardar la copia automática (almacenamiento lleno).'); return false; } list.shift(); }
+  return true;
+}
+function getSnapshots(){ try { return JSON.parse(lsGet(SNAP_KEY) || '[]'); } catch(e){ return []; } }
+function normalizeStudent(s){
+  return {
+    id: String(s.id), nombre: clean(s.nombre), edad: (Number.isInteger(s.edad) ? s.edad : null),
+    grupo: GRUPOS[s.grupo] ? s.grupo : '', tutor: clean(s.tutor), telefono: clean(s.telefono),
+    estado: s.estado === 'anulado' ? 'anulado' : 'activo', creado: s.creado || nowISO(),
+    historial: Array.isArray(s.historial) ? s.historial : []
+  };
+}
+function normalizePayment(p){
+  return {
+    id: String(p.id), studentId: String(p.studentId), fecha: p.fecha, monto: Number(p.monto), concepto: clean(p.concepto) || 'Abono',
+    observacion: clean(p.observacion), creado: p.creado || nowISO(), receiptNo: String(p.receiptNo),
+    anulado: !!p.anulado, anuladoMotivo: p.anuladoMotivo || '', anuladoEn: p.anuladoEn || null,
+    estudianteNombre: p.estudianteNombre || '', tutor: p.tutor || '', precio: Number.isFinite(p.precio) ? p.precio : PRECIO_POR_ESTUDIANTE,
+    acumulado: Number.isFinite(p.acumulado) ? p.acumulado : null, saldo: Number.isFinite(p.saldo) ? p.saldo : null
+  };
+}
+function maxReceiptSeq(payments){ let m = 0; for (const p of payments){ const x = /(\d+)$/.exec(p.receiptNo || ''); if (x) m = Math.max(m, parseInt(x[1], 10)); } return m; }
+function normalizeState(o){
+  const s = emptyState();
+  s.students = (o.students || []).map(normalizeStudent);
+  s.payments = (o.payments || []).map(normalizePayment);
+  s.receiptSeq = Math.max(Number(o.receiptSeq) || 0, maxReceiptSeq(s.payments));
+  return s;
+}
+function addStudents(list, origen, idForSeed){
+  const keys = new Map(state.students.map(s => [studentKey(s), s]));
+  let added = 0, existing = 0; const addedList = [];
+  for (const r of list){
+    const k = studentKey(r);
+    if (keys.has(k)){ existing++; continue; }
+    const s = normalizeStudent({
+      id: idForSeed ? 'sc27-' + fnv(k) : newId('s'), nombre: r.nombre, edad: r.edad, grupo: r.grupo, tutor: r.tutor, telefono: r.telefono,
+      estado: 'activo', creado: nowISO(), historial: [{at: nowISO(), accion: 'alta', detalle: origen}]
+    });
+    state.students.push(s); keys.set(k, s); added++; addedList.push(s);
+  }
+  return {added, existing, addedList};
+}
+function seed(){
+  const r = studentsFromRows(parseCSV(SEED_CSV));
+  addStudents(r.list, 'Registro original (CSV de ChatGPT)', true);
+}
+function loadState(){
+  const raw = lsGet(KEY);
+  if (raw === null){
+    // almacenamiento vacío: ¿hay datos de una versión anterior? si no, se siembran los 16 estudiantes originales
+    let legacy = null;
+    for (const k of LEGACY_KEYS){ const v = lsGet(k); if (v){ try { legacy = {k, d: JSON.parse(v)}; break; } catch(e){} } }
+    state = emptyState();
+    if (legacy){
+      const arr = Array.isArray(legacy.d) ? legacy.d : (legacy.d.students || []);
+      const list = arr.filter(x => x && (x.nombre || x.estudiante)).map(x => ({nombre: clean(x.nombre || x.estudiante), edad: Number.isInteger(x.edad) ? x.edad : null, grupo: grupoFromText(x.grupo || ''), tutor: clean(x.tutor), telefono: clean(x.telefono).replace(/^'+/, '')}));
+      snapshot('Migración desde ' + legacy.k + ' (copia previa)');
+      addStudents(list, 'Migrado desde ' + legacy.k, false);
+      startupMsgs.push(`Se migraron ${state.students.length} registros de una versión anterior (se guardó una copia).`);
+    } else seed();
+    save(); return;
+  }
+  try {
+    const o = JSON.parse(raw);
+    if (!o || !Array.isArray(o.students) || !Array.isArray(o.payments)) throw new Error('forma');
+    state = normalizeState(o);
+    if (o.version !== DATA_VERSION){ snapshot('Migración de versión de datos'); save(); }
+  } catch(e){
+    lsSet(CORRUPT_KEY_PREFIX + stamp(), raw);
+    startupMsgs.push('Los datos guardados estaban dañados. Se conservó una copia aparte (' + CORRUPT_KEY_PREFIX + stamp() + ') y se inició con el registro original.');
+    state = emptyState(); seed(); save();
+  }
+}
+
+/* ---------- Cálculos ---------- */
+const PRECIO_C = cents(PRECIO_POR_ESTUDIANTE);
+const studentById = id => state.students.find(s => s.id === id);
+function totalPaidC(id){ let t = 0; for (const p of state.payments) if (p.studentId === id && !p.anulado) t += cents(p.monto); return t; }
+function payInfo(id){
+  const paid = totalPaidC(id);
+  let estado = paid === 0 ? 'Pendiente' : paid < PRECIO_C ? 'Abono parcial' : paid === PRECIO_C ? 'Pagado' : 'Saldo a favor';
+  return {paid, price: PRECIO_C, pending: Math.max(0, PRECIO_C - paid), favor: Math.max(0, paid - PRECIO_C), estado};
+}
+const badgeCls = e => ({'Pendiente':'Pendiente','Abono parcial':'Parcial','Pagado':'Pagado','Saldo a favor':'Favor'}[e]);
+function saldoText(info){ return info.favor > 0 ? ['Saldo a favor', money(info.favor)] : ['Saldo pendiente', money(info.pending)]; }
+
+/* ---------- UI: estado de la interfaz ---------- */
+let selectedId = null, editingId = null, grupoManual = false;
+
+function showGlobal(){
+  const el = $('globalMsg'); const msgs = startupMsgs.slice();
+  if (!storageOK) msgs.push('Este navegador no permite guardar datos (modo privado o bloqueado). Lo que registres se perderá al cerrar la página: descargá un respaldo antes de salir.');
+  el.innerHTML = msgs.map(m => `<div class="banner-msg">${esc(m)}</div>`).join('');
+}
+
+function renderStudents(){
+  const ul = $('stuList');
+  $('listTitle').textContent = `Estudiantes registrados (${state.students.length})`;
+  $('emptyHint').hidden = state.students.length > 0;
+  ul.innerHTML = state.students.map(s => {
+    const an = s.estado === 'anulado'; const info = payInfo(s.id);
+    const meta = [s.edad !== null ? `${s.edad} años` : 'Edad por completar', `${info.estado} · ${money(info.paid)} de ${money(info.price)}`].join(' · ');
+    return `<li class="pill ${an ? 'anulada' : ''} ${s.id === selectedId ? 'sel' : ''}" data-id="${esc(s.id)}">
+      <button type="button" class="pill-main" data-act="select">${esc(s.nombre)} · ${esc(s.grupo || 'Grupo por asignar')}${an ? ' · Anulada' : ''}<small>${esc(meta)}</small></button>
+      <span class="pill-actions">
+        <button type="button" class="btn small" data-act="pagos">Pagos</button>
+        <button type="button" class="btn small alt" data-act="edit">Editar</button>
+        ${an ? '<button type="button" class="btn small" data-act="react">Reactivar</button>' : '<button type="button" class="btn small pink" data-act="anular">Anular inscripción</button>'}
+      </span></li>`;
+  }).join('');
+}
+function renderSummary(){
+  const act = state.students.filter(s => s.estado === 'activo');
+  const c = {Niños: 0, Adolescentes: 0, 'Sin edad': 0, 'Fuera de rango': 0};
+  let gn = 0, ga = 0;
+  for (const s of act){ c[categoria(s.edad)]++; if (s.grupo === 'Niños') gn++; if (s.grupo === 'Adolescentes') ga++; }
+  $('sum-ninos').textContent = c.Niños; $('sum-adol').textContent = c.Adolescentes; $('sum-total').textContent = act.length;
+  $('sum-sinedad').textContent = c['Sin edad']; $('sum-fuera').textContent = c['Fuera de rango'];
+  $('sum-anuladas').textContent = state.students.length - act.length; $('sum-gn').textContent = gn; $('sum-ga').textContent = ga; $('sum-gtotal').textContent = act.length;
+  $('sumEq').textContent = `Niños ${c.Niños} + Adolescentes ${c.Adolescentes} + Sin edad ${c['Sin edad']} + Fuera de rango ${c['Fuera de rango']} = ${c.Niños + c.Adolescentes + c['Sin edad'] + c['Fuera de rango']} (total general ${act.length}). Las inscripciones anuladas no se cuentan. La edad se calcula con la edad registrada; el grupo/horario se muestra aparte.`;
+}
+function iconsHTML(){ return '<span class="ico"><svg><use href="#i-sun"/></svg></span><span class="ico"><svg><use href="#i-pencil"/></svg></span><span class="ico"><svg><use href="#i-chat"/></svg></span>'; }
+function renderSheet(){
+  const s = studentById(selectedId); const el = $('sheetCard');
+  const banner = `<div class="banner"><div class="banner-top"><img class="logo" src="${LOGO}" alt="Expressive English Academy · Embrace the Extraordinary"><div class="icons" aria-hidden="true">${iconsHTML()}</div></div>
+    <h2>¡Bienvenidos al Summer Camp!</h2><div class="dates">11 al 22 de enero de 2027</div></div>`;
+  if (!s){ el.innerHTML = banner + '<div class="sheet-body"><p class="hi">Registrá o elegí un estudiante para preparar su hoja.</p></div>'; return; }
+  const info = payInfo(s.id); const [lbl, val] = saldoText(info);
+  const horario = s.grupo ? `${s.grupo} · ${GRUPOS[s.grupo]}` : 'Grupo por asignar';
+  el.innerHTML = banner + `<div class="sheet-body">
+    ${s.estado === 'anulado' ? '<div class="anul-flag">Inscripción anulada</div>' : ''}
+    <p class="hi">Estamos muy contentos de tener con nosotros a <b>${esc(s.nombre)}</b> en nuestro Summer Camp. ¡Nos vemos el <b>lunes 11 de enero</b>!</p>
+    <div class="yellow-box"><b>${esc(horario)}</b><span>Clases de lunes a jueves</span></div>
+    <div class="kv"><span>Tutor responsable</span><b>${esc(s.tutor || '—')}</b></div>
+    <div class="kv"><span>Teléfono</span><b>${esc(s.telefono || '—')}</b></div>
+    <div class="detail"><h3>Detalle de la prematrícula</h3>
+      <div class="kv"><span>Costo total · materiales incluidos</span><b>${money(info.price)}</b></div>
+      <div class="kv"><span>Total abonado</span><b id="sheetPaid">${money(info.paid)}</b></div>
+      <div class="kv hl ${info.favor > 0 ? 'favor' : ''}"><span>${info.favor > 0 ? 'Saldo a favor' : 'Saldo pendiente'}</span><b id="sheetSaldo">${val}</b></div>
+    </div>
+    <div class="closing"><div class="big">¡Te esperamos para jugar, hacer nuevos amigos y animarte a hablar inglés!</div>
+      <div class="small">Gracias por acompañarnos en esta aventura.</div><div class="brand">Expressive English Academy · La Concepción, Masaya</div></div>
+  </div>`;
+}
+function renderPay(){
+  const sel = $('p-student'); const cur = selectedId;
+  sel.innerHTML = state.students.map(s => `<option value="${esc(s.id)}">${esc(s.nombre)}${s.estado === 'anulado' ? ' (anulada)' : ''}</option>`).join('');
+  if (cur) sel.value = cur;
+  const s = studentById(cur);
+  if (!s){ $('payBox').innerHTML = ''; $('payHist').innerHTML = ''; return; }
+  const info = payInfo(s.id); const [lbl, val] = saldoText(info);
+  $('payBox').innerHTML = `<div>Precio del curso<b>${money(info.price)}</b></div><div>Total abonado<b id="payPaid">${money(info.paid)}</b></div>
+    <div>${lbl}<b id="paySaldo">${val}</b></div><div>Estado<b><span class="badge ${badgeCls(info.estado)}" id="payEstado">${info.estado}</span></b></div>`;
+  $('histTitle').textContent = `Historial de pagos · ${s.nombre}`;
+  const pays = state.payments.filter(p => p.studentId === s.id).sort((a, b) => a.fecha === b.fecha ? a.creado.localeCompare(b.creado) : a.fecha.localeCompare(b.fecha));
+  if (!pays.length){ $('payHist').innerHTML = '<p class="hint">Todavía no hay pagos registrados para este estudiante.</p>'; return; }
+  $('payHist').innerHTML = `<table id="histTable"><thead><tr><th>Fecha</th><th>Concepto</th><th class="num">Monto</th><th>Recibo</th></tr></thead><tbody>` +
+    pays.map(p => `<tr class="${p.anulado ? 'void' : ''}" data-pid="${esc(p.id)}">
+      <td>${fmtDate(p.fecha)}</td>
+      <td>${esc(p.concepto)}${p.observacion ? `<br><small>${esc(p.observacion)}</small>` : ''}${p.anulado ? `<br><small class="keep"><span class="void-tag">ANULADO</span> ${esc(p.anuladoMotivo)}</small>` : ''}</td>
+      <td class="num">${money(cents(p.monto))}</td>
+      <td class="keep"><button type="button" class="btn small alt" data-act="receipt">${esc(p.receiptNo)}</button>${p.anulado ? '' : ' <button type="button" class="btn small pink" data-act="voidpay">Anular pago</button>'}</td></tr>`).join('') +
+    `<tr class="total"><td colspan="2">Total pagado</td><td class="num" id="histTotal">${money(info.paid)}</td><td></td></tr></tbody></table>`;
+}
+function renderFinance(){
+  const act = state.students.filter(s => s.estado === 'activo');
+  let received = 0, voided = 0, voidedN = 0, pending = 0, favor = 0, recvAnul = 0;
+  const cnt = {'Pendiente': 0, 'Abono parcial': 0, 'Pagado': 0, 'Saldo a favor': 0};
+  for (const p of state.payments){ if (p.anulado){ voided += cents(p.monto); voidedN++; } else received += cents(p.monto); }
+  for (const s of act){ const i = payInfo(s.id); pending += i.pending; favor += i.favor; cnt[i.estado]++; }
+  for (const s of state.students) if (s.estado === 'anulado') recvAnul += totalPaidC(s.id);
+  $('finBox').innerHTML = `<div>Total recibido<b id="finRecibido">${money(received)}</b></div><div>Total pendiente<b id="finPendiente">${money(pending)}</b></div>
+    <div>Pendiente<b id="finCntPend">${cnt['Pendiente']}</b></div><div>Abono parcial<b id="finCntParcial">${cnt['Abono parcial']}</b></div>
+    <div>Pagado<b id="finCntPagado">${cnt['Pagado']}</b></div><div>Saldo a favor<b id="finCntFavor">${cnt['Saldo a favor']}</b></div>
+    <div>Suma de saldos a favor<b id="finFavor">${money(favor)}</b></div><div>Pagos anulados (excluidos)<b id="finAnulados">${voidedN} · ${money(voided)}</b></div>`;
+  $('finNote').textContent = `Los conteos por estado y el total pendiente solo incluyen inscripciones activas (${act.length}). El total recibido incluye todos los pagos vigentes${recvAnul ? `, también ${money(recvAnul)} de inscripciones anuladas` : ''}.`;
+}
+function renderBackup(){
+  let meta = {}; try { meta = JSON.parse(lsGet(META_KEY) || '{}'); } catch(e){}
+  $('lastBackup').textContent = meta.lastBackupAt ? `Último respaldo descargado: ${fmtDateTime(meta.lastBackupAt)}` : 'Todavía no has descargado ningún respaldo desde este navegador.';
+  const snaps = getSnapshots();
+  $('snapList').innerHTML = snaps.length ? snaps.map((sn, i) => `<li data-i="${i}"><span>${fmtDateTime(sn.at)} · ${esc(sn.reason)} <small>(${sn.students} est., ${sn.payments} pagos)</small></span><button type="button" class="btn small alt" data-act="snap">Recuperar</button></li>`).reverse().join('') : '<li><span class="hint">Aún no hay copias automáticas.</span></li>';
+}
+function renderAll(){ renderStudents(); renderSummary(); renderSheet(); renderPay(); renderFinance(); renderBackup(); showGlobal(); }
+
+/* ---------- Diálogo genérico ---------- */
+function askModal({title, html, okLabel = 'Aceptar', cancelLabel = 'Cancelar', input = null, danger = false}){
+  return new Promise(resolve => {
+    $('dlgTitle').textContent = title;
+    $('dlgBody').innerHTML = (html || '') + (input ? `<label for="dlgInput">${esc(input.label)}</label><input type="text" id="dlgInput" maxlength="200"><p class="status err" id="dlgErr"></p>` : '');
+    $('dlgOk').textContent = okLabel; $('dlgCancel').textContent = cancelLabel; $('dlgCancel').style.display = cancelLabel ? '' : 'none';
+    $('dlgOk').className = 'btn' + (danger ? ' pink' : '');
+    const back = $('dlgBack'); back.classList.add('open');
+    const done = ok => {
+      let value = null, mode = null;
+      if (ok){
+        if (input){ value = clean($('dlgInput').value); if (input.required && value.length < (input.min || 1)){ $('dlgErr').textContent = input.error || 'Este campo es obligatorio.'; return; } }
+        const r = $('dlgBody').querySelector('input[name=mode]:checked'); mode = r ? r.value : null;
+      }
+      back.classList.remove('open'); $('dlgOk').onclick = $('dlgCancel').onclick = null; document.removeEventListener('keydown', onKey);
+      resolve({ok, value, mode});
+    };
+    const onKey = e => { if (e.key === 'Escape') done(false); else if (e.key === 'Enter' && input && document.activeElement && document.activeElement.id === 'dlgInput') { e.preventDefault(); done(true); } };
+    document.addEventListener('keydown', onKey);
+    $('dlgOk').onclick = () => done(true); $('dlgCancel').onclick = () => done(false);
+    setTimeout(() => (input ? $('dlgInput') : $('dlgOk')).focus(), 30);
+  });
+}
+
+/* ---------- Formulario de estudiantes ---------- */
+function setStatus(msg, err){ const e = $('formStatus'); e.textContent = msg; e.className = 'status' + (err ? ' err' : ''); }
+function suggestedGroup(){ const e = parseEdad($('f-edad').value); if (e === null || Number.isNaN(e)) return ''; const c = categoria(e); return (c === 'Niños' || c === 'Adolescentes') ? c : ''; }
+function updateGroupHint(auto){
+  const e = parseEdad($('f-edad').value), sug = suggestedGroup(), h = $('grupoHint');
+  if (e === null){ h.textContent = 'Al escribir la edad se sugiere el grupo (8–10 Niños, 11–16 Adolescentes); podés cambiarlo.'; return; }
+  if (Number.isNaN(e)){ h.textContent = 'La edad debe ser un número entero.'; return; }
+  if (!sug){ h.textContent = `La edad ${e} está fuera del rango del camp (8–16). Elegí el grupo manualmente.`; return; }
+  if ($('f-grupo').value === sug) h.textContent = `Grupo sugerido por la edad: ${sug}.`;
+  else h.innerHTML = `Según la edad (${e}) correspondería <b>${sug}</b>. Elegiste otro grupo a propósito. <a href="#" id="useSug">Usar sugerencia</a>`;
+}
+function resetForm(){
+  editingId = null; grupoManual = false; $('stuForm').reset();
+  $('formTitle').textContent = 'Registrar estudiante'; $('f-submit').textContent = 'Guardar y preparar hoja'; $('f-cancel').hidden = true; updateGroupHint();
+}
+function startEdit(id){
+  const s = studentById(id); if (!s) return;
+  editingId = id; grupoManual = true;
+  $('f-nombre').value = s.nombre; $('f-edad').value = s.edad === null ? '' : s.edad; $('f-grupo').value = s.grupo; $('f-tutor').value = s.tutor; $('f-tel').value = s.telefono;
+  $('formTitle').textContent = 'Editar estudiante'; $('f-submit').textContent = 'Guardar cambios'; $('f-cancel').hidden = false;
+  setStatus(''); updateGroupHint(); $('formCard').scrollIntoView({behavior: 'smooth', block: 'start'}); $('f-nombre').focus();
+}
+function onSubmitStudent(ev){
+  ev.preventDefault();
+  const nombre = clean($('f-nombre').value), tutor = clean($('f-tutor').value), telefono = clean($('f-tel').value).replace(/^'+/, ''), grupo = $('f-grupo').value;
+  const edadRaw = $('f-edad').value; const edad = parseEdad(edadRaw);
+  if (!nombre) return setStatus('Escribí el nombre completo del estudiante.', true);
+  if (Number.isNaN(edad)) return setStatus('La edad debe ser un número entero (por ejemplo 9).', true);
+  if (!editingId && edad === null) return setStatus('Escribí la edad del estudiante.', true);
+  if (!grupo) return setStatus('Seleccioná el grupo.', true);
+  const key = studentKey({nombre, tutor});
+  const dup = state.students.find(s => studentKey(s) === key && s.id !== editingId);
+  if (dup){ selectedId = dup.id; renderAll(); return setStatus('Ya existe un estudiante con ese nombre y tutor. No se duplicó el registro.', true); }
+  if (editingId){
+    const s = studentById(editingId); const cambios = [];
+    const nuevo = {nombre, edad, grupo, tutor, telefono};
+    for (const k of Object.keys(nuevo)) if (s[k] !== nuevo[k]) cambios.push({campo: k, de: s[k], a: nuevo[k]});
+    if (!cambios.length){ setStatus('No hay cambios que guardar.'); return; }
+    Object.assign(s, nuevo); s.historial.push({at: nowISO(), accion: 'edición', cambios});
+    selectedId = s.id; save(); resetForm(); renderAll(); setStatus('Cambios guardados.'); return;
+  }
+  const s = normalizeStudent({id: newId('s'), nombre, edad, grupo, tutor, telefono, estado: 'activo', creado: nowISO(), historial: [{at: nowISO(), accion: 'alta', detalle: 'Registro manual'}]});
+  state.students.push(s); selectedId = s.id; save(); resetForm(); renderAll(); setStatus('Estudiante registrado. Su hoja está lista.');
+  if (window.matchMedia('(max-width:980px)').matches) $('sheetCard').scrollIntoView({behavior: 'smooth'});
+}
+async function anular(id){
+  const s = studentById(id); if (!s) return;
+  const r = await askModal({title: 'Anular inscripción', html: `<p>¿Anular la inscripción de <b>${esc(s.nombre)}</b>? No se borra nada: el registro y sus pagos se conservan, y podés reactivarla cuando quieras. Dejará de contarse como estudiante activo.</p>`, okLabel: 'Anular inscripción', danger: true});
+  if (!r.ok) return;
+  s.estado = 'anulado'; s.historial.push({at: nowISO(), accion: 'anulada'}); save(); renderAll();
+}
+function reactivar(id){ const s = studentById(id); if (!s) return; s.estado = 'activo'; s.historial.push({at: nowISO(), accion: 'reactivada'}); save(); renderAll(); }
+
+/* ---------- Pagos ---------- */
+function setPayStatus(html, err){ const e = $('payStatus'); e.innerHTML = html; e.className = 'status' + (err ? ' err' : ''); }
+function onSubmitPayment(ev){
+  ev.preventDefault();
+  const s = studentById($('p-student').value); if (!s) return setPayStatus('Elegí un estudiante.', true);
+  const fecha = $('p-fecha').value; if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) return setPayStatus('Elegí la fecha del pago.', true);
+  const txt = $('p-monto').value.trim().replace(/\s/g, '').replace(/^C\$/i, '').replace(',', '.');
+  if (!/^\d+(\.\d{1,2})?$/.test(txt)) return setPayStatus('Escribí el monto exacto recibido en córdobas (número mayor que 0, hasta 2 decimales).', true);
+  const c = cents(txt); if (c <= 0) return setPayStatus('El monto debe ser mayor que 0.', true);
+  if (c > 100000000) return setPayStatus('El monto es demasiado grande; revisalo.', true);
+  const concepto = clean($('p-concepto').value) || 'Abono', observacion = clean($('p-obs').value);
+  const total = totalPaidC(s.id) + c;
+  state.receiptSeq += 1;
+  const p = normalizePayment({
+    id: newId('p'), studentId: s.id, fecha, monto: c / 100, concepto, observacion, creado: nowISO(), receiptNo: RECEIPT_PREFIX + pad(state.receiptSeq, 4),
+    anulado: false, estudianteNombre: s.nombre, tutor: s.tutor, precio: PRECIO_POR_ESTUDIANTE, acumulado: total / 100, saldo: (PRECIO_C - total) / 100
+  });
+  state.payments.push(p); selectedId = s.id; save();
+  $('p-monto').value = ''; $('p-concepto').value = ''; $('p-obs').value = '';
+  renderAll();
+  setPayStatus(`Pago de ${money(c)} registrado. Recibo ${esc(p.receiptNo)}. <a href="#" data-rc="${esc(p.id)}">Ver / imprimir recibo</a>`);
+}
+async function voidPayment(pid){
+  const p = state.payments.find(x => x.id === pid); if (!p || p.anulado) return;
+  const r = await askModal({title: 'Anular pago ' + p.receiptNo, html: `<p>Pago de <b>${money(cents(p.monto))}</b> (${esc(p.concepto)}, ${fmtDate(p.fecha)}). El pago <b>no se borra</b>: queda visible como anulado y deja de sumar. Para corregirlo, registrá después el pago correcto.</p>`, okLabel: 'Anular pago', danger: true, input: {label: 'Motivo (obligatorio)', required: true, min: 3, error: 'Escribí el motivo (mínimo 3 letras).'}});
+  if (!r.ok) return;
+  p.anulado = true; p.anuladoMotivo = r.value; p.anuladoEn = nowISO(); save(); renderAll();
+}
+
+/* ---------- Recibos ---------- */
+function receiptHTML(p){
+  const s = studentById(p.studentId);
+  const nombre = (s && s.nombre) || p.estudianteNombre, tutor = (s && s.tutor) || p.tutor;
+  const acum = p.acumulado, saldo = p.saldo; const favor = saldo < 0;
+  return `<div class="rc-head"><img src="${LOGO}" alt="Expressive English Academy"><div class="rn"><small>RECIBO N.º</small><b id="rcNo">${esc(p.receiptNo)}</b></div></div>
+  ${p.anulado ? '<div class="stamp">ANULADO</div>' : ''}
+  <div class="rc-body"><h3 class="rc-title">Recibo de pago · Summer Camp 2027</h3>
+    <div class="kv"><span>Estudiante</span><b id="rcStudent">${esc(nombre)}</b></div>
+    <div class="kv"><span>Padre / tutor</span><b id="rcTutor">${esc(tutor || 'No registrado')}</b></div>
+    <div class="kv"><span>Fecha del pago</span><b id="rcFecha">${fmtDate(p.fecha)}</b></div>
+    <div class="kv"><span>Concepto</span><b id="rcConcepto">${esc(p.concepto)}</b></div>
+    ${p.observacion ? `<div class="kv"><span>Observación</span><b>${esc(p.observacion)}</b></div>` : ''}
+    <div class="rc-amount"><span>Monto recibido en esta transacción</span><b id="rcMonto">${money(cents(p.monto))}</b></div>
+    <div class="kv"><span>Precio del curso</span><b>${money(cents(p.precio))}</b></div>
+    <div class="kv"><span>Total pagado a la fecha (incluye este pago)</span><b id="rcAcum">${money(cents(acum))}</b></div>
+    <div class="kv hl ${favor ? 'favor' : ''}"><span>${favor ? 'Saldo a favor después de este pago' : 'Saldo pendiente después de este pago'}</span><b id="rcSaldo">${money(Math.abs(cents(saldo)))}</b></div>
+    ${p.anulado ? `<p style="color:var(--bad);font-weight:800">Pago anulado el ${fmtDateTime(p.anuladoEn)}. Motivo: ${esc(p.anuladoMotivo)}</p>` : ''}
+    <div class="rc-sign"><div>Recibido por (EEA)</div><div>Entregado por (padre / tutor)</div></div>
+  </div>
+  <div class="rc-foot"><b>Expressive English Academy</b> · La Concepción, Masaya · <i>Embrace the Extraordinary</i><br><small>Emitido: ${fmtDateTime(p.creado)}</small></div>`;
+}
+function openReceipt(pid){
+  const p = state.payments.find(x => x.id === pid); if (!p) return;
+  $('receiptBody').innerHTML = receiptHTML(p); $('receiptModal').classList.add('open'); $('receiptModal').dataset.pid = pid;
+  $('rc-print').focus();
+}
+function closeReceipt(){ $('receiptModal').classList.remove('open'); }
+function doPrint(mode){
+  document.body.dataset.print = mode;
+  const clear = () => { delete document.body.dataset.print; window.removeEventListener('afterprint', clear); };
+  window.addEventListener('afterprint', clear);
+  setTimeout(() => { window.print(); }, 50);
+}
+
+/* ---------- Exportar / respaldo ---------- */
+function studentsCSV(){
+  const rows = [['Estudiante', 'Grupo y horario', 'Tutor responsable', 'Teléfono', 'Edad', 'Categoría', 'Estado inscripción', 'Total pagado (C$)', 'Saldo pendiente (C$)', 'Saldo a favor (C$)', 'Estado de pago']];
+  for (const s of state.students){
+    const i = payInfo(s.id);
+    rows.push([s.nombre, s.grupo ? `${s.grupo} · ${GRUPOS[s.grupo]}` : '', s.tutor, s.telefono, s.edad === null ? '' : s.edad, categoria(s.edad), s.estado === 'anulado' ? 'Anulada' : 'Activa',
+      (i.paid / 100).toFixed(2), (i.pending / 100).toFixed(2), (i.favor / 100).toFixed(2), i.estado]);
+  }
+  return toCSV(rows);
+}
+function paymentsCSV(){
+  const rows = [['Recibo', 'Fecha', 'Estudiante', 'Tutor', 'Concepto', 'Monto (C$)', 'Observación', 'Total acumulado al registrar (C$)', 'Saldo al registrar (C$) (negativo = a favor)', 'Registrado', 'Estado', 'Motivo de anulación', 'ID pago', 'ID estudiante']];
+  for (const p of state.payments.slice().sort((a, b) => a.receiptNo.localeCompare(b.receiptNo))){
+    const s = studentById(p.studentId);
+    rows.push([p.receiptNo, p.fecha, (s && s.nombre) || p.estudianteNombre, (s && s.tutor) || p.tutor, p.concepto, p.monto.toFixed(2), p.observacion, p.acumulado === null ? '' : p.acumulado.toFixed(2), p.saldo === null ? '' : p.saldo.toFixed(2), p.creado, p.anulado ? 'ANULADO' : 'Vigente', p.anuladoMotivo, p.id, p.studentId]);
+  }
+  return toCSV(rows);
+}
+function integrityOf(d){ return fnv(JSON.stringify({s: d.students, p: d.payments, r: d.receiptSeq})); }
+function backupObject(){
+  const d = {app: APP_ID, version: DATA_VERSION, exportedAt: nowISO(), precioPorEstudiante: PRECIO_POR_ESTUDIANTE, receiptSeq: state.receiptSeq, students: state.students, payments: state.payments};
+  d.integrity = integrityOf(d); return d;
+}
+function markBackup(){ lsSet(META_KEY, JSON.stringify({lastBackupAt: nowISO()})); renderBackup(); }
+function validateBackup(o){
+  const errors = [];
+  if (!o || typeof o !== 'object' || Array.isArray(o)) return {errors: ['El archivo no es un respaldo de EEA (no es un objeto JSON).']};
+  if (o.app !== APP_ID) errors.push('No parece un respaldo de Summer Camp 2027 de EEA (identificador "app" distinto).');
+  if (!Number.isInteger(o.version) || o.version > DATA_VERSION) errors.push('Versión de respaldo no soportada: ' + o.version);
+  if (!Array.isArray(o.students)) errors.push('Falta la lista de estudiantes.');
+  if (!Array.isArray(o.payments)) errors.push('Falta la lista de pagos.');
+  if (errors.length) return {errors};
+  const ids = new Set(), pids = new Set(), rn = new Set();
+  o.students.forEach((s, i) => {
+    if (!s || typeof s.id !== 'string' || !s.id) errors.push(`Estudiante #${i + 1}: falta el id.`);
+    else if (ids.has(s.id)) errors.push(`Estudiante #${i + 1}: id repetido (${s.id}).`); else ids.add(s.id);
+    if (!s || !clean(s.nombre)) errors.push(`Estudiante #${i + 1}: falta el nombre.`);
+    if (s && s.edad !== null && s.edad !== undefined && !Number.isInteger(s.edad)) errors.push(`Estudiante #${i + 1}: edad inválida.`);
+    if (s && s.estado !== 'activo' && s.estado !== 'anulado') errors.push(`Estudiante #${i + 1}: estado inválido.`);
+  });
+  o.payments.forEach((p, i) => {
+    if (!p || typeof p.id !== 'string' || !p.id) errors.push(`Pago #${i + 1}: falta el id.`);
+    else if (pids.has(p.id)) errors.push(`Pago #${i + 1}: id repetido.`); else pids.add(p.id);
+    if (!p || !ids.has(p.studentId)) errors.push(`Pago #${i + 1}: no corresponde a ningún estudiante del archivo.`);
+    if (!p || !Number.isFinite(p.monto) || p.monto <= 0 || Math.abs(p.monto * 100 - Math.round(p.monto * 100)) > 1e-6) errors.push(`Pago #${i + 1}: monto inválido.`);
+    if (!p || !/^\d{4}-\d{2}-\d{2}$/.test(p.fecha || '')) errors.push(`Pago #${i + 1}: fecha inválida.`);
+    if (!p || !p.receiptNo) errors.push(`Pago #${i + 1}: falta el número de recibo.`);
+    else if (rn.has(p.receiptNo)) errors.push(`Pago #${i + 1}: número de recibo repetido (${p.receiptNo}).`); else rn.add(p.receiptNo);
+  });
+  const warnings = [];
+  if (o.integrity && !errors.length && o.integrity !== integrityOf(o)) warnings.push('La suma de verificación no coincide: el archivo pudo haberse modificado a mano.');
+  return {errors: errors.slice(0, 8).concat(errors.length > 8 ? [`… y ${errors.length - 8} errores más.`] : []), warnings};
+}
+function planMerge(o){
+  const keys = new Map(state.students.map(s => [studentKey(s), s])), byId = new Map(state.students.map(s => [s.id, s]));
+  const idMap = new Map(); let stNew = 0, stOld = 0;
+  for (const s0 of o.students){ const s = normalizeStudent(s0); const ex = byId.get(s.id) || keys.get(studentKey(s)); if (ex){ idMap.set(s.id, ex.id); stOld++; } else { idMap.set(s.id, s.id); stNew++; } }
+  const pIds = new Set(state.payments.map(p => p.id)), rns = new Set(state.payments.map(p => p.receiptNo)); let pNew = 0, pOld = 0, pConf = 0;
+  for (const p of o.payments){ if (pIds.has(p.id)) pOld++; else { pNew++; if (rns.has(p.receiptNo)) pConf++; } }
+  return {stNew, stOld, pNew, pOld, pConf, idMap};
+}
+function applyMerge(o){
+  const plan = planMerge(o); const keys = new Map(state.students.map(s => [studentKey(s), s])), byId = new Map(state.students.map(s => [s.id, s]));
+  for (const s0 of o.students){ const s = normalizeStudent(s0); if (!(byId.get(s.id) || keys.get(studentKey(s)))){ state.students.push(s); byId.set(s.id, s); keys.set(studentKey(s), s); } }
+  const pIds = new Set(state.payments.map(p => p.id)), rns = new Set(state.payments.map(p => p.receiptNo));
+  state.receiptSeq = Math.max(state.receiptSeq, Number(o.receiptSeq) || 0, maxReceiptSeq(o.payments));
+  for (const p0 of o.payments){
+    if (pIds.has(p0.id)) continue;
+    const p = normalizePayment(p0); p.studentId = plan.idMap.get(p0.studentId) || p0.studentId;
+    if (rns.has(p.receiptNo)){ const old = p.receiptNo; state.receiptSeq += 1; p.receiptNo = RECEIPT_PREFIX + pad(state.receiptSeq, 4); p.observacion = clean((p.observacion ? p.observacion + ' · ' : '') + `Recibo original en el respaldo: ${old}`); }
+    state.payments.push(p); pIds.add(p.id); rns.add(p.receiptNo);
+  }
+  return plan;
+}
+function applyReplace(o){
+  const seq = Math.max(state.receiptSeq, Number(o.receiptSeq) || 0);
+  state = normalizeState(o); state.receiptSeq = Math.max(state.receiptSeq, seq);
+}
+async function onRestoreFile(file){
+  if (!file) return;
+  let o; try { o = JSON.parse(await file.text()); } catch(e){ await askModal({title: 'Archivo no válido', html: '<p>No se pudo leer el archivo: no es un JSON válido. No se cambió nada.</p>', okLabel: 'Entendido', cancelLabel: ''}); return; }
+  const v = validateBackup(o);
+  if (v.errors.length){ await askModal({title: 'Respaldo no válido', html: `<p>No se cambió nada. Problemas encontrados:</p><ul>${v.errors.map(e => `<li>${esc(e)}</li>`).join('')}</ul>`, okLabel: 'Entendido', cancelLabel: ''}); return; }
+  const plan = planMerge(o); const act = o.students.filter(s => s.estado === 'activo').length;
+  const r = await askModal({title: 'Restaurar respaldo', okLabel: 'Restaurar', html: `
+    <p>Archivo: <b>${esc(file.name)}</b>${o.exportedAt ? ` · exportado ${fmtDateTime(o.exportedAt)}` : ''}</p>
+    <p>Contiene <b>${o.students.length}</b> estudiantes (${act} activos) y <b>${o.payments.length}</b> pagos.<br>
+    Datos actuales: <b>${state.students.length}</b> estudiantes y <b>${state.payments.length}</b> pagos.</p>
+    ${v.warnings.map(w => `<p style="color:var(--warn)"><b>Aviso:</b> ${esc(w)}</p>`).join('')}
+    <label class="radio"><input type="radio" name="mode" value="merge" checked><span>Fusionar: conserva lo actual y agrega lo que falta (nuevos: ${plan.stNew} estudiantes, ${plan.pNew} pagos; ya existentes: ${plan.stOld} y ${plan.pOld}). Sin duplicados.</span></label>
+    <label class="radio"><input type="radio" name="mode" value="replace"><span>Reemplazar todo: deja exactamente los datos del archivo. Antes se guarda una copia automática de lo actual.</span></label>`});
+  if (!r.ok) return;
+  snapshot('Antes de restaurar respaldo (' + file.name + ')');
+  if (r.mode === 'replace') applyReplace(o); else applyMerge(o);
+  save(); selectedId = state.students[0] ? state.students[0].id : null; renderAll(); toast(`Respaldo restaurado (${r.mode === 'replace' ? 'reemplazo' : 'fusión'}): ${state.students.length} estudiantes, ${state.payments.length} pagos.`);
+}
+async function onImportFile(file){
+  if (!file) return;
+  const res = studentsFromRows(parseCSV(await file.text()));
+  if (res.error){ await askModal({title: 'CSV no válido', html: `<p>${esc(res.error)} No se cambió nada.</p>`, okLabel: 'Entendido', cancelLabel: ''}); return; }
+  const keys = new Set(state.students.map(studentKey)); const seen = new Set(); let nuevos = 0, existentes = 0;
+  for (const r of res.list){ const k = studentKey(r); if (keys.has(k) || seen.has(k)) existentes++; else { nuevos++; seen.add(k); } }
+  const r = await askModal({title: 'Importar CSV', okLabel: nuevos ? 'Importar' : 'Aceptar', html: `<p>El archivo trae <b>${res.list.length}</b> filas: <b>${nuevos}</b> estudiantes nuevos y <b>${existentes}</b> que ya existen (mismo nombre y tutor; se omiten, sin duplicar ni modificar).</p>`});
+  if (!r.ok || !nuevos) return;
+  snapshot('Antes de importar CSV (' + file.name + ')');
+  const out = addStudents(res.list, 'Importado de ' + file.name, false); save(); renderAll(); toast(`Importados ${out.added} estudiantes nuevos.`);
+}
+async function recoverSnapshot(i){
+  const snaps = getSnapshots(); const sn = snaps[i]; if (!sn) return;
+  const r = await askModal({title: 'Recuperar copia automática', okLabel: 'Recuperar', html: `<p>Copia del ${fmtDateTime(sn.at)} (${esc(sn.reason)}): ${sn.students} estudiantes y ${sn.payments} pagos.</p><p>Reemplaza los datos actuales (que antes se guardan en otra copia automática). Los números de recibo ya emitidos no se reutilizan.</p>`});
+  if (!r.ok) return;
+  snapshot('Antes de recuperar una copia automática'); applyReplace(sn.data); save(); selectedId = state.students[0] ? state.students[0].id : null; renderAll(); toast('Copia recuperada.');
+}
+
+/* ---------- Eventos ---------- */
+function bind(){
+  $('stuForm').addEventListener('submit', onSubmitStudent);
+  $('f-cancel').addEventListener('click', () => { resetForm(); setStatus(''); });
+  $('f-edad').addEventListener('input', () => { const sug = suggestedGroup(); if (sug && !grupoManual) $('f-grupo').value = sug; updateGroupHint(); });
+  $('f-grupo').addEventListener('change', () => { grupoManual = true; updateGroupHint(); });
+  $('grupoHint').addEventListener('click', e => { if (e.target.id === 'useSug'){ e.preventDefault(); $('f-grupo').value = suggestedGroup(); updateGroupHint(); } });
+  $('stuList').addEventListener('click', e => {
+    const b = e.target.closest('button[data-act]'); if (!b) return; const id = b.closest('li').dataset.id;
+    const act = b.dataset.act;
+    if (act === 'select'){ selectedId = id; renderAll(); if (window.matchMedia('(max-width:980px)').matches) $('sheetCard').scrollIntoView({behavior: 'smooth'}); }
+    else if (act === 'pagos'){ selectedId = id; renderAll(); $('payArea').scrollIntoView({behavior: 'smooth', block: 'start'}); $('p-monto').focus({preventScroll: true}); }
+    else if (act === 'edit') startEdit(id);
+    else if (act === 'anular') anular(id);
+    else if (act === 'react') reactivar(id);
+  });
+  $('p-student').addEventListener('change', e => { selectedId = e.target.value; setPayStatus(''); renderAll(); });
+  $('payForm').addEventListener('submit', onSubmitPayment);
+  $('payStatus').addEventListener('click', e => { const a = e.target.closest('a[data-rc]'); if (a){ e.preventDefault(); openReceipt(a.dataset.rc); } });
+  $('payHist').addEventListener('click', e => {
+    const b = e.target.closest('button[data-act]'); if (!b) return; const pid = b.closest('tr').dataset.pid;
+    if (b.dataset.act === 'receipt') openReceipt(pid); else if (b.dataset.act === 'voidpay') voidPayment(pid);
+  });
+  $('rc-close').addEventListener('click', closeReceipt);
+  $('receiptModal').addEventListener('click', e => { if (e.target.id === 'receiptModal') closeReceipt(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('receiptModal').classList.contains('open') && !$('dlgBack').classList.contains('open')) closeReceipt(); });
+  $('rc-print').addEventListener('click', () => doPrint('receipt'));
+  $('b-print').addEventListener('click', () => doPrint('sheet'));
+  $('b-csv').addEventListener('click', () => download(`eea-summer-camp-2027-estudiantes-${stamp()}.csv`, studentsCSV(), 'text/csv;charset=utf-8'));
+  $('b-paycsv').addEventListener('click', () => download(`eea-summer-camp-2027-pagos-${stamp()}.csv`, paymentsCSV(), 'text/csv;charset=utf-8'));
+  $('b-json').addEventListener('click', () => { download(`eea-summer-camp-2027-respaldo-${stamp()}.json`, JSON.stringify(backupObject(), null, 2), 'application/json'); markBackup(); });
+  $('b-restore').addEventListener('click', () => $('fileRestore').click());
+  $('b-import').addEventListener('click', () => $('fileImport').click());
+  $('fileRestore').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; await onRestoreFile(f); });
+  $('fileImport').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; await onImportFile(f); });
+  $('snapList').addEventListener('click', e => { const b = e.target.closest('button[data-act=snap]'); if (b) recoverSnapshot(parseInt(b.closest('li').dataset.i, 10)); });
+  window.addEventListener('storage', e => { if (e.key === KEY){ loadState(); if (!studentById(selectedId)) selectedId = state.students[0] ? state.students[0].id : null; renderAll(); } });
+}
+
+loadState();
+selectedId = state.students[0] ? state.students[0].id : null;
+$('p-fecha').value = todayISO();
+bind(); renderAll(); updateGroupHint();
+</script>
+</body>
+</html>
