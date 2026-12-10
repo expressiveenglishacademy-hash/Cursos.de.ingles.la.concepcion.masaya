@@ -747,7 +747,7 @@ function receiptHTML(p){
     <div class="kv"><span>Total pagado a la fecha (incluye este pago)</span><b id="rcAcum">${money(cents(acum))}</b></div>
     <div class="kv hl ${favor ? 'favor' : ''}"><span>${favor ? 'Saldo a favor después de este pago' : 'Saldo pendiente después de este pago'}</span><b id="rcSaldo">${money(Math.abs(cents(saldo)))}</b></div>
     ${p.anulado ? `<p style="color:var(--bad);font-weight:800">Pago anulado el ${fmtDateTime(p.anuladoEn)}. Motivo: ${esc(p.anuladoMotivo)}</p>` : ''}
-    <div class="rc-sign"><div>Recibido por (EEA)</div><div>Entregado por (padre / tutor)</div></div>
+    <div class="rc-sign"><div>Recibido por (Expressive English Academy)</div><div>Entregado por (padre / tutor)</div></div>
   </div>
   <div class="rc-foot"><b>Expressive English Academy</b> · La Concepción, Masaya · <i>Embrace the Extraordinary</i><br><small>Emitido: ${fmtDateTime(p.creado)}</small></div>`;
 }
